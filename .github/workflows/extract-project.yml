@@ -1,0 +1,44 @@
+
+name: Extract ReSpec Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository files
+        uses: actions/checkout@v4
+
+      - name: Extract ReSpec ZIP
+        run: |
+          mkdir -p extracted
+          unzip -q respec-android-project.zip -d extracted
+
+          PROJECT_DIR=$(dirname "$(find extracted -name package.json -print -quit)")
+
+          if [ "$PROJECT_DIR" = "extracted" ]; then
+            cp -R extracted/. .
+          elif [ -n "$PROJECT_DIR" ]; then
+            cp -R "$PROJECT_DIR"/. .
+          else
+            echo "Could not find package.json in ZIP"
+            exit 1
+          fi
+
+          rm -rf extracted
+          rm -f respec-android-project.zip
+
+      - name: Save extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract ReSpec project" || echo "No changes"
+          git push
+          
