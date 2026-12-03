@@ -16,7 +16,7 @@ from pwdlib import PasswordHash
 
 # Configuration: set these as private hosting environment variables.
 DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./respec.db")
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
 if not SECRET_KEY:
     raise RuntimeError("SECRET_KEY must be configured before starting ReSpec.")
 
