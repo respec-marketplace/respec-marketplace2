@@ -1,0 +1,9 @@
+{
+  "appId": "com.respec.marketplace",
+  "appName": "ReSpec",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
